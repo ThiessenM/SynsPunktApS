@@ -1,0 +1,266 @@
+﻿namespace SynsPunktApS_Final
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            txtFornavn = new TextBox();
+            txtEfternavn = new TextBox();
+            txtTelefon = new TextBox();
+            txtEmail = new TextBox();
+            txtSynsproeve = new TextBox();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
+            label5 = new Label();
+            btnOpretKunde = new Button();
+            lstKunder = new ListBox();
+            label6 = new Label();
+            txtSoeg = new TextBox();
+            btnSoeg = new Button();
+            label7 = new Label();
+            txtStatus = new TextBox();
+            btnHentAlleKunder = new Button();
+            btnSletKunde = new Button();
+            SuspendLayout();
+            // 
+            // txtFornavn
+            // 
+            txtFornavn.Location = new Point(12, 88);
+            txtFornavn.Name = "txtFornavn";
+            txtFornavn.Size = new Size(245, 27);
+            txtFornavn.TabIndex = 0;
+            // 
+            // txtEfternavn
+            // 
+            txtEfternavn.Location = new Point(12, 141);
+            txtEfternavn.Name = "txtEfternavn";
+            txtEfternavn.Size = new Size(245, 27);
+            txtEfternavn.TabIndex = 1;
+            // 
+            // txtTelefon
+            // 
+            txtTelefon.Location = new Point(12, 194);
+            txtTelefon.Name = "txtTelefon";
+            txtTelefon.Size = new Size(245, 27);
+            txtTelefon.TabIndex = 2;
+            // 
+            // txtEmail
+            // 
+            txtEmail.Location = new Point(12, 246);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(245, 27);
+            txtEmail.TabIndex = 3;
+            // 
+            // txtSynsproeve
+            // 
+            txtSynsproeve.Location = new Point(12, 299);
+            txtSynsproeve.Name = "txtSynsproeve";
+            txtSynsproeve.Size = new Size(245, 27);
+            txtSynsproeve.TabIndex = 4;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(12, 29);
+            label1.Name = "label1";
+            label1.Size = new Size(115, 20);
+            label1.TabIndex = 5;
+            label1.Text = "Opret Ny Kunde";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(12, 65);
+            label2.Name = "label2";
+            label2.Size = new Size(61, 20);
+            label2.TabIndex = 6;
+            label2.Text = "Fornavn";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(12, 118);
+            label3.Name = "label3";
+            label3.Size = new Size(71, 20);
+            label3.TabIndex = 7;
+            label3.Text = "Efternavn";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(12, 171);
+            label4.Name = "label4";
+            label4.Size = new Size(113, 20);
+            label4.TabIndex = 8;
+            label4.Text = "Telefonnummer";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(12, 224);
+            label5.Name = "label5";
+            label5.Size = new Size(46, 20);
+            label5.TabIndex = 9;
+            label5.Text = "Email";
+            // 
+            // btnOpretKunde
+            // 
+            btnOpretKunde.Location = new Point(154, 332);
+            btnOpretKunde.Name = "btnOpretKunde";
+            btnOpretKunde.Size = new Size(103, 29);
+            btnOpretKunde.TabIndex = 10;
+            btnOpretKunde.Text = "Opret Kunde";
+            btnOpretKunde.UseVisualStyleBackColor = true;
+            btnOpretKunde.Click += btnOpretKunde_Click;
+            // 
+            // lstKunder
+            // 
+            lstKunder.FormattingEnabled = true;
+            lstKunder.Location = new Point(263, 52);
+            lstKunder.Name = "lstKunder";
+            lstKunder.Size = new Size(831, 244);
+            lstKunder.TabIndex = 11;
+            lstKunder.SelectedIndexChanged += lstKunder_SelectedIndexChanged;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(12, 276);
+            label6.Name = "label6";
+            label6.Size = new Size(175, 20);
+            label6.TabIndex = 12;
+            label6.Text = "Kommentar til Synsprøve";
+            // 
+            // txtSoeg
+            // 
+            txtSoeg.Location = new Point(819, 322);
+            txtSoeg.Name = "txtSoeg";
+            txtSoeg.Size = new Size(273, 27);
+            txtSoeg.TabIndex = 13;
+            // 
+            // btnSoeg
+            // 
+            btnSoeg.Location = new Point(998, 355);
+            btnSoeg.Name = "btnSoeg";
+            btnSoeg.Size = new Size(94, 29);
+            btnSoeg.TabIndex = 14;
+            btnSoeg.Text = "Søg";
+            btnSoeg.UseVisualStyleBackColor = true;
+            btnSoeg.Click += btnSoeg_Click;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(819, 299);
+            label7.Name = "label7";
+            label7.Size = new Size(143, 20);
+            label7.TabIndex = 15;
+            label7.Text = "Søg i Kundekartotek";
+            // 
+            // txtStatus
+            // 
+            txtStatus.Location = new Point(12, 392);
+            txtStatus.Name = "txtStatus";
+            txtStatus.ReadOnly = true;
+            txtStatus.Size = new Size(245, 27);
+            txtStatus.TabIndex = 16;
+            // 
+            // btnHentAlleKunder
+            // 
+            btnHentAlleKunder.Location = new Point(960, 17);
+            btnHentAlleKunder.Name = "btnHentAlleKunder";
+            btnHentAlleKunder.Size = new Size(132, 29);
+            btnHentAlleKunder.TabIndex = 17;
+            btnHentAlleKunder.Text = "Vis Alle Kunder";
+            btnHentAlleKunder.UseVisualStyleBackColor = true;
+            btnHentAlleKunder.Click += btnHentAlleKunder_Click;
+            // 
+            // btnSletKunde
+            // 
+            btnSletKunde.Location = new Point(998, 390);
+            btnSletKunde.Name = "btnSletKunde";
+            btnSletKunde.Size = new Size(94, 29);
+            btnSletKunde.TabIndex = 18;
+            btnSletKunde.Text = "Slet Kunde";
+            btnSletKunde.UseVisualStyleBackColor = true;
+            btnSletKunde.Click += btnSletKunde_Click;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1106, 521);
+            Controls.Add(btnSletKunde);
+            Controls.Add(btnHentAlleKunder);
+            Controls.Add(txtStatus);
+            Controls.Add(label7);
+            Controls.Add(btnSoeg);
+            Controls.Add(txtSoeg);
+            Controls.Add(label6);
+            Controls.Add(lstKunder);
+            Controls.Add(btnOpretKunde);
+            Controls.Add(label5);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(txtSynsproeve);
+            Controls.Add(txtEmail);
+            Controls.Add(txtTelefon);
+            Controls.Add(txtEfternavn);
+            Controls.Add(txtFornavn);
+            Name = "Form1";
+            Text = "Form1";
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private TextBox txtFornavn;
+        private TextBox txtEfternavn;
+        private TextBox txtTelefon;
+        private TextBox txtEmail;
+        private TextBox txtSynsproeve;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Label label4;
+        private Label label5;
+        private Button btnOpretKunde;
+        private ListBox lstKunder;
+        private Label label6;
+        private TextBox txtSoeg;
+        private Button btnSoeg;
+        private Label label7;
+        private TextBox txtStatus;
+        private Button btnHentAlleKunder;
+        private Button btnSletKunde;
+    }
+}
