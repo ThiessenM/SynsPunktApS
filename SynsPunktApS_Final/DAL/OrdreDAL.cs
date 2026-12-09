@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 using SynsPunktApS_Final.Modeller;
 
+//Ordre + Ordrelinje Database laget.
+//Her trækker vi dataen ned fra Databasen.
+
 namespace SynsPunktApS_Final.DAL
 {
     public class OrdreDAL

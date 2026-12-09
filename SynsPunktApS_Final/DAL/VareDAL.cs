@@ -4,6 +4,9 @@ using System.Reflection.Metadata.Ecma335;
 using Microsoft.Data.SqlClient;
 using SynsPunktApS_Final.Modeller;
 
+//Varelager Database laget.
+//Her trækker vi dataen ned fra Varelageret.
+
 namespace SynsPunktApS_Final.DAL
 {
     public class VareDAL
