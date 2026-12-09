@@ -4,6 +4,10 @@ using System.Text;
 using SynsPunktApS_Final.Modeller;
 using SynsPunktApS_Final.DAL;
 
+//Validerer kundeoplysninger (fx navn, tlfnumre, email og synsprøvekommentar), 
+//sikre mod dubletter før en ny kunde oprettes og koordinerer hentning
+//og opdatering af stamdata mellem UI og KundeDAL. 
+
 namespace SynsPunktApS_Final.BLL
 {
     public class KundeBLL
