@@ -1,6 +1,6 @@
-﻿namespace SynsPunktApS_Final
+﻿namespace SynsPunktApS_Final.UI
 {
-    partial class Form1
+    partial class Kundekartotek
     {
         /// <summary>
         ///  Required designer variable.

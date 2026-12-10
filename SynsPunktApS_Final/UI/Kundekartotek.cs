@@ -1,16 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using SynsPunktApS_Final.UI;
 using SynsPunktApS_Final.Modeller;
 using SynsPunktApS_Final.BLL;
 
-namespace SynsPunktApS_Final
+namespace SynsPunktApS_Final.UI
 {
-    public partial class Form1 : Form
+    public partial class Kundekartotek : Form
     {
         private KundeBLL _kundeBLL = new KundeBLL(); //Oprettes så alle metoder på formen bruger samme kundeliste.
         private int _valgtKundeID = 0;
-        public Form1()
+        public Kundekartotek()
         {
             InitializeComponent();
             //VisKunderIListe(_kundeBLL.HentAlleKunder()); //startkunderne vises med det samme
@@ -21,10 +22,10 @@ namespace SynsPunktApS_Final
 
             foreach (Kunde kunde in kunder)
             {
-                string linje = kunde.KundeID + " - " + kunde.Fornavn + " " + kunde.Efternavn
-                    + " | Tlf:" + kunde.Telefon
-                    + " | Email:" + kunde.Email
-                    + " | Kommentar:" + kunde.Synsproeve;
+                string linje = kunde.KundeID + " - " + (kunde.Fornavn ?? "") + " " + (kunde.Efternavn ?? "")
+                    + " | Tlf:" + (kunde.Telefon ?? "")
+                    + " | Email:" + (kunde.Email ?? "")
+                    + " | Kommentar:" + (kunde.Synsproeve ?? "");
 
                 lstKunder.Items.Add(linje);
             }
@@ -103,7 +104,7 @@ namespace SynsPunktApS_Final
                 txtStatus.Text = "Sletning annulleret.";
             }
 
-            string valgtTekst = lstKunder.SelectedItem.ToString();
+            string valgtTekst = lstKunder.SelectedItem.ToString() ?? "";
             string[] dele = valgtTekst.Split('-');
             int kundeID = Convert.ToInt32(dele[0].Trim());
 
@@ -120,7 +121,7 @@ namespace SynsPunktApS_Final
                 return;
             }
 
-            string valgtTekst = lstKunder.SelectedItem.ToString();
+            string valgtTekst = lstKunder.SelectedItem.ToString() ?? "";
             string[] dele = valgtTekst.Split('-');
             _valgtKundeID = Convert.ToInt32(dele[0].Trim());
 
