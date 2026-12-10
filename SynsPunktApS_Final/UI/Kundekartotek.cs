@@ -127,5 +127,10 @@ namespace SynsPunktApS_Final.UI
 
             txtStatus.Text = "Valgt kundeID: " + _valgtKundeID;
         }
+
+        private void btnTilbage_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

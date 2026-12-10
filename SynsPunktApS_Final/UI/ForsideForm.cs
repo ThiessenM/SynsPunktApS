@@ -34,9 +34,8 @@ namespace SynsPunktApS_Final.UI
 
         private void btnSalgsoversigt_Click(object sender, EventArgs e)
         {
-            //SalgsoversigtForm salgsForm = new Salgsoversigt();
-            //salgsForm.ShowDialog();
-            MessageBox.Show("Salgsoversigt er under opbygning.");
+            Salgsoversigt salgsForm = new Salgsoversigt();
+            salgsForm.ShowDialog();
         }
 
         private void btnVarelager_Click(object sender, EventArgs e)

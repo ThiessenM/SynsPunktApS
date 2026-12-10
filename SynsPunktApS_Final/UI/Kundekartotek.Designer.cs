@@ -47,39 +47,40 @@
             txtStatus = new TextBox();
             btnHentAlleKunder = new Button();
             btnSletKunde = new Button();
+            btnTilbage = new Button();
             SuspendLayout();
             // 
             // txtFornavn
             // 
-            txtFornavn.Location = new Point(12, 88);
+            txtFornavn.Location = new Point(12, 75);
             txtFornavn.Name = "txtFornavn";
             txtFornavn.Size = new Size(245, 27);
             txtFornavn.TabIndex = 0;
             // 
             // txtEfternavn
             // 
-            txtEfternavn.Location = new Point(12, 141);
+            txtEfternavn.Location = new Point(12, 128);
             txtEfternavn.Name = "txtEfternavn";
             txtEfternavn.Size = new Size(245, 27);
             txtEfternavn.TabIndex = 1;
             // 
             // txtTelefon
             // 
-            txtTelefon.Location = new Point(12, 194);
+            txtTelefon.Location = new Point(12, 181);
             txtTelefon.Name = "txtTelefon";
             txtTelefon.Size = new Size(245, 27);
             txtTelefon.TabIndex = 2;
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(12, 246);
+            txtEmail.Location = new Point(12, 234);
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(245, 27);
             txtEmail.TabIndex = 3;
             // 
             // txtSynsproeve
             // 
-            txtSynsproeve.Location = new Point(12, 299);
+            txtSynsproeve.Location = new Point(12, 287);
             txtSynsproeve.Name = "txtSynsproeve";
             txtSynsproeve.Size = new Size(245, 27);
             txtSynsproeve.TabIndex = 4;
@@ -87,7 +88,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 29);
+            label1.Location = new Point(12, 20);
             label1.Name = "label1";
             label1.Size = new Size(115, 20);
             label1.TabIndex = 5;
@@ -96,7 +97,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(12, 65);
+            label2.Location = new Point(12, 52);
             label2.Name = "label2";
             label2.Size = new Size(61, 20);
             label2.TabIndex = 6;
@@ -105,7 +106,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(12, 118);
+            label3.Location = new Point(12, 105);
             label3.Name = "label3";
             label3.Size = new Size(71, 20);
             label3.TabIndex = 7;
@@ -114,7 +115,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(12, 171);
+            label4.Location = new Point(12, 158);
             label4.Name = "label4";
             label4.Size = new Size(113, 20);
             label4.TabIndex = 8;
@@ -123,7 +124,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(12, 224);
+            label5.Location = new Point(12, 211);
             label5.Name = "label5";
             label5.Size = new Size(46, 20);
             label5.TabIndex = 9;
@@ -131,7 +132,7 @@
             // 
             // btnOpretKunde
             // 
-            btnOpretKunde.Location = new Point(154, 332);
+            btnOpretKunde.Location = new Point(154, 320);
             btnOpretKunde.Name = "btnOpretKunde";
             btnOpretKunde.Size = new Size(103, 29);
             btnOpretKunde.TabIndex = 10;
@@ -144,14 +145,14 @@
             lstKunder.FormattingEnabled = true;
             lstKunder.Location = new Point(263, 52);
             lstKunder.Name = "lstKunder";
-            lstKunder.Size = new Size(831, 244);
+            lstKunder.Size = new Size(831, 264);
             lstKunder.TabIndex = 11;
             lstKunder.SelectedIndexChanged += lstKunder_SelectedIndexChanged;
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(12, 276);
+            label6.Location = new Point(12, 264);
             label6.Name = "label6";
             label6.Size = new Size(175, 20);
             label6.TabIndex = 12;
@@ -159,14 +160,14 @@
             // 
             // txtSoeg
             // 
-            txtSoeg.Location = new Point(819, 322);
+            txtSoeg.Location = new Point(819, 343);
             txtSoeg.Name = "txtSoeg";
             txtSoeg.Size = new Size(273, 27);
             txtSoeg.TabIndex = 13;
             // 
             // btnSoeg
             // 
-            btnSoeg.Location = new Point(998, 355);
+            btnSoeg.Location = new Point(998, 376);
             btnSoeg.Name = "btnSoeg";
             btnSoeg.Size = new Size(94, 29);
             btnSoeg.TabIndex = 14;
@@ -177,7 +178,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(819, 299);
+            label7.Location = new Point(819, 319);
             label7.Name = "label7";
             label7.Size = new Size(143, 20);
             label7.TabIndex = 15;
@@ -185,7 +186,7 @@
             // 
             // txtStatus
             // 
-            txtStatus.Location = new Point(12, 392);
+            txtStatus.Location = new Point(12, 411);
             txtStatus.Name = "txtStatus";
             txtStatus.ReadOnly = true;
             txtStatus.Size = new Size(245, 27);
@@ -193,7 +194,7 @@
             // 
             // btnHentAlleKunder
             // 
-            btnHentAlleKunder.Location = new Point(960, 17);
+            btnHentAlleKunder.Location = new Point(263, 20);
             btnHentAlleKunder.Name = "btnHentAlleKunder";
             btnHentAlleKunder.Size = new Size(132, 29);
             btnHentAlleKunder.TabIndex = 17;
@@ -203,7 +204,7 @@
             // 
             // btnSletKunde
             // 
-            btnSletKunde.Location = new Point(998, 390);
+            btnSletKunde.Location = new Point(998, 411);
             btnSletKunde.Name = "btnSletKunde";
             btnSletKunde.Size = new Size(94, 29);
             btnSletKunde.TabIndex = 18;
@@ -211,11 +212,22 @@
             btnSletKunde.UseVisualStyleBackColor = true;
             btnSletKunde.Click += btnSletKunde_Click;
             // 
-            // Form1
+            // btnTilbage
+            // 
+            btnTilbage.Location = new Point(946, 20);
+            btnTilbage.Name = "btnTilbage";
+            btnTilbage.Size = new Size(146, 29);
+            btnTilbage.TabIndex = 19;
+            btnTilbage.Text = "Tilbage til Forsiden";
+            btnTilbage.UseVisualStyleBackColor = true;
+            btnTilbage.Click += btnTilbage_Click;
+            // 
+            // Kundekartotek
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1106, 521);
+            ClientSize = new Size(1106, 555);
+            Controls.Add(btnTilbage);
             Controls.Add(btnSletKunde);
             Controls.Add(btnHentAlleKunder);
             Controls.Add(txtStatus);
@@ -235,7 +247,7 @@
             Controls.Add(txtTelefon);
             Controls.Add(txtEfternavn);
             Controls.Add(txtFornavn);
-            Name = "Form1";
+            Name = "Kundekartotek";
             Text = "Form1";
             ResumeLayout(false);
             PerformLayout();
@@ -262,5 +274,6 @@
         private TextBox txtStatus;
         private Button btnHentAlleKunder;
         private Button btnSletKunde;
+        private Button btnTilbage;
     }
 }
