@@ -1,3 +1,5 @@
+using SynsPunktApS_Final.UI;
+
 namespace SynsPunktApS_Final
 {
     internal static class Program
@@ -11,7 +13,7 @@ namespace SynsPunktApS_Final
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Kundekartotek());
+            Application.Run(new ForsideForm());
         }
     }
 }
