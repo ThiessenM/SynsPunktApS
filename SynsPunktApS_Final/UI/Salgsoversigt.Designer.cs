@@ -176,9 +176,9 @@
             label6.AutoSize = true;
             label6.Location = new Point(564, 151);
             label6.Name = "label6";
-            label6.Size = new Size(154, 20);
+            label6.Size = new Size(144, 20);
             label6.TabIndex = 14;
-            label6.Text = "Igangværende Ordrer:";
+            label6.Text = "Aktuelle bestillinger:";
             // 
             // btnTilbage
             // 
