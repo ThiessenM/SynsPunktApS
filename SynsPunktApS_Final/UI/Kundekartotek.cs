@@ -131,7 +131,7 @@ namespace SynsPunktApS_Final.UI
             _valgtKundeID = Convert.ToInt32(dele[0].Trim());
 
             txtStatus.Text = "Valgt kundeID: " + _valgtKundeID;
-            OpdaterOrdreHistorik(-_valgtKundeID);
+            OpdaterOrdreHistorik(_valgtKundeID);
         }
 
         private void btnTilbage_Click(object sender, EventArgs e)

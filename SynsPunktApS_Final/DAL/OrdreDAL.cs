@@ -92,7 +92,10 @@ namespace SynsPunktApS_Final.DAL
 
             using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                string sql = "SELECT OrdreID, KundeID, OrdreDato, SamletPris, Forventetlevering FROM Ordre WHERE KundeID = @KundeID;";
+                string sql = @"SELECT DISTINCT o.OrdreID, o.KundeID, o.OrdreDato, o.SamletPris, o.Forventetlevering 
+                               FROM Ordrelinje ol
+                               INNER JOIN Ordre o ON ol.OrdreID = o.OrdreID
+                               WHERE o.KundeID = @KundeID;";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@KundeID", kundeID);
 
