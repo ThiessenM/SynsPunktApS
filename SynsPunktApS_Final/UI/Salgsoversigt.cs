@@ -21,6 +21,7 @@ namespace SynsPunktApS_Final.UI
         private List<Vare> _varer = new List<Vare>();
         private List<Ordrelinje> _kurvLinjer = new List<Ordrelinje>();
         private List<Ordre> _ordrer = new List<Ordre>();
+        private List<int> _afsluttedeOrdreIDer = new List<int>();
         public Salgsoversigt()
         {
             InitializeComponent();
@@ -76,7 +77,7 @@ namespace SynsPunktApS_Final.UI
             }
 
             //Tjek om varen allerede ligger i kurven.
-            Ordrelinje eksisterendeLinje = null!;
+            Ordrelinje eksisterendeLinje = null;
             foreach (Ordrelinje linje in _kurvLinjer)
             {
                 if (linje.VareID == valgtVare.VareID)
@@ -88,14 +89,17 @@ namespace SynsPunktApS_Final.UI
 
             if (eksisterendeLinje != null)
             {
+                eksisterendeLinje.ValgtVare = valgtVare;
                 eksisterendeLinje.Antal += antal;
+                eksisterendeLinje.Linjepris = eksisterendeLinje.Antal * valgtVare.Pris;
             }
             else
             {
                 Ordrelinje nyLinje = new Ordrelinje();
+                nyLinje.ValgtVare = valgtVare;
                 nyLinje.VareID = valgtVare.VareID;
                 nyLinje.Antal = antal;
-                nyLinje.Linjepris = valgtVare.Pris;
+                nyLinje.Linjepris = nyLinje.Antal * valgtVare.Pris;
                 _kurvLinjer.Add(nyLinje);
             }
             nudAntal.Value = 1;
@@ -199,6 +203,33 @@ namespace SynsPunktApS_Final.UI
             }
             txtTotalPris.Text = "Total: " + total.ToString("0.00") + " kr.";
         }
+        private bool ErOrdreAfsluttet(int ordreID)
+        {
+            foreach (int id in _afsluttedeOrdreIDer)
+            {
+                if (id == ordreID)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        private int? HentValgtOrdreIDFraListe()
+        {
+            int vistIndex = 0;
+            foreach (Ordre ordre in _ordrer)
+            {
+                if (!ErOrdreAfsluttet(ordre.OrdreID))
+                {
+                    if (vistIndex == lstOrdrer.SelectedIndex)
+                    {
+                        return ordre.OrdreID;
+                    }
+                    vistIndex++;
+                }
+            }
+            return null;
+        }
 
         private void OpdaterOrdreOversigt()
         {
@@ -207,12 +238,43 @@ namespace SynsPunktApS_Final.UI
 
             foreach (Ordre ordre in _ordrer)
             {
+                if (ErOrdreAfsluttet(ordre.OrdreID))
+                {
+                    continue;
+                }
                 string linje = "Ordre #" + ordre.OrdreID
                     + " | KundeID: " + ordre.KundeID
                     + " | " + ordre.OrdreDato.ToShortDateString()
                     + " | Total: " + ordre.SamletPris.ToString("0.00") + " kr.";
                 lstOrdrer.Items.Add(linje);
             }
+        }
+
+        private void btnAfslutBestilling_Click(object sender, EventArgs e)
+        {
+            if (lstOrdrer.SelectedIndex < 0)
+            {
+                txtStatus.Text = "Vælg en bestilling i listen først.";
+                return;
+            }
+
+            int? valgtOrdreID = HentValgtOrdreIDFraListe();
+            if (valgtOrdreID == null)
+            {
+                txtStatus.Text = "Kunne ikke finde den valgte bestilling.";
+                return;
+            }
+
+            DialogResult svar = MessageBox.Show(
+                "Er du sikker på, at du ønsker at afslutte bestilling #" + valgtOrdreID.Value + "?",
+                "Bekræft afslutning",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+                );
+
+            _afsluttedeOrdreIDer.Add(valgtOrdreID.Value);
+            OpdaterOrdreOversigt();
+            txtStatus.Text = "Bestilling #" + valgtOrdreID.Value + " er fjernet fra igangværende bestillinger.";
         }
     }
 }

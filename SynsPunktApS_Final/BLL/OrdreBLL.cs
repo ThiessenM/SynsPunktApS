@@ -57,6 +57,15 @@ namespace SynsPunktApS_Final.BLL
             return nytOrdreID;
         }
 
+        public List<Ordre> HentOrdrerForKunde(int kundeID)
+        {
+            if (kundeID <= 0)
+            {
+                return new List<Ordre>();
+            }
+            return ordreDAL.HentAlleOrdrerForKunde(kundeID);
+        }
+
     }
 }
 //Vi gør brug af en almindelig foreach-løkke, til at sikre

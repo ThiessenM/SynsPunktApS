@@ -48,6 +48,10 @@
             btnHentAlleKunder = new Button();
             btnSletKunde = new Button();
             btnTilbage = new Button();
+            lstOrdrehistorik = new ListBox();
+            label8 = new Label();
+            label9 = new Label();
+            btnRydKunder = new Button();
             SuspendLayout();
             // 
             // txtFornavn
@@ -90,9 +94,9 @@
             label1.AutoSize = true;
             label1.Location = new Point(12, 20);
             label1.Name = "label1";
-            label1.Size = new Size(115, 20);
+            label1.Size = new Size(118, 20);
             label1.TabIndex = 5;
-            label1.Text = "Opret Ny Kunde";
+            label1.Text = "Opret Ny Kunde:";
             // 
             // label2
             // 
@@ -180,9 +184,9 @@
             label7.AutoSize = true;
             label7.Location = new Point(819, 319);
             label7.Name = "label7";
-            label7.Size = new Size(143, 20);
+            label7.Size = new Size(146, 20);
             label7.TabIndex = 15;
-            label7.Text = "Søg i Kundekartotek";
+            label7.Text = "Søg i Kundekartotek:";
             // 
             // txtStatus
             // 
@@ -222,11 +226,51 @@
             btnTilbage.UseVisualStyleBackColor = true;
             btnTilbage.Click += btnTilbage_Click;
             // 
+            // lstOrdrehistorik
+            // 
+            lstOrdrehistorik.FormattingEnabled = true;
+            lstOrdrehistorik.Location = new Point(263, 338);
+            lstOrdrehistorik.Name = "lstOrdrehistorik";
+            lstOrdrehistorik.Size = new Size(550, 184);
+            lstOrdrehistorik.TabIndex = 20;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(262, 318);
+            label8.Name = "label8";
+            label8.Size = new Size(105, 20);
+            label8.TabIndex = 21;
+            label8.Text = "Ordre Historik:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(12, 388);
+            label9.Name = "label9";
+            label9.Size = new Size(52, 20);
+            label9.TabIndex = 22;
+            label9.Text = "Status:";
+            // 
+            // btnRydKunder
+            // 
+            btnRydKunder.Location = new Point(401, 20);
+            btnRydKunder.Name = "btnRydKunder";
+            btnRydKunder.Size = new Size(94, 29);
+            btnRydKunder.TabIndex = 23;
+            btnRydKunder.Text = "Ryd Kunder";
+            btnRydKunder.UseVisualStyleBackColor = true;
+            btnRydKunder.Click += btnRydKunder_Click;
+            // 
             // Kundekartotek
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1106, 555);
+            Controls.Add(btnRydKunder);
+            Controls.Add(label9);
+            Controls.Add(label8);
+            Controls.Add(lstOrdrehistorik);
             Controls.Add(btnTilbage);
             Controls.Add(btnSletKunde);
             Controls.Add(btnHentAlleKunder);
@@ -275,5 +319,9 @@
         private Button btnHentAlleKunder;
         private Button btnSletKunde;
         private Button btnTilbage;
+        private ListBox lstOrdrehistorik;
+        private Label label8;
+        private Label label9;
+        private Button btnRydKunder;
     }
 }

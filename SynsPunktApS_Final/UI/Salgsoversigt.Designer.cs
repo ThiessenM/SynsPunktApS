@@ -46,6 +46,7 @@
             btnTilbage = new Button();
             label7 = new Label();
             txtStatus = new TextBox();
+            btnAfslutBestilling = new Button();
             ((System.ComponentModel.ISupportInitialize)nudAntal).BeginInit();
             SuspendLayout();
             // 
@@ -193,7 +194,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(746, 504);
+            label7.Location = new Point(564, 504);
             label7.Name = "label7";
             label7.Size = new Size(52, 20);
             label7.TabIndex = 16;
@@ -201,16 +202,27 @@
             // 
             // txtStatus
             // 
-            txtStatus.Location = new Point(804, 504);
+            txtStatus.Location = new Point(622, 504);
             txtStatus.Name = "txtStatus";
             txtStatus.Size = new Size(212, 27);
             txtStatus.TabIndex = 17;
+            // 
+            // btnAfslutBestilling
+            // 
+            btnAfslutBestilling.Location = new Point(840, 503);
+            btnAfslutBestilling.Name = "btnAfslutBestilling";
+            btnAfslutBestilling.Size = new Size(176, 29);
+            btnAfslutBestilling.TabIndex = 18;
+            btnAfslutBestilling.Text = "Afslut Bestilling";
+            btnAfslutBestilling.UseVisualStyleBackColor = true;
+            btnAfslutBestilling.Click += btnAfslutBestilling_Click;
             // 
             // Salgsoversigt
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1112, 596);
+            ClientSize = new Size(1112, 615);
+            Controls.Add(btnAfslutBestilling);
             Controls.Add(txtStatus);
             Controls.Add(label7);
             Controls.Add(btnTilbage);
@@ -256,5 +268,6 @@
         private Button btnTilbage;
         private Label label7;
         private TextBox txtStatus;
+        private Button btnAfslutBestilling;
     }
 }

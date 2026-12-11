@@ -11,9 +11,12 @@ namespace SynsPunktApS_Final.UI
     {
         private KundeBLL _kundeBLL = new KundeBLL(); //Oprettes så alle metoder på formen bruger samme kundeliste.
         private int _valgtKundeID = 0;
+        private OrdreBLL _ordreBLL = new OrdreBLL();
         public Kundekartotek()
         {
             InitializeComponent();
+            lstOrdrehistorik.Items.Clear();
+            lstOrdrehistorik.Visible = false;
             //VisKunderIListe(_kundeBLL.HentAlleKunder()); //startkunderne vises med det samme
         }
         private void VisKunderIListe(List<Kunde> kunder) //En hjælpemetode der rydder lstkunder og sætter alle kunderne ind med en foreach-løkke
@@ -118,6 +121,8 @@ namespace SynsPunktApS_Final.UI
             if (lstKunder.SelectedItem == null)
             {
                 _valgtKundeID = 0;
+                lstOrdrehistorik.Items.Clear();
+                lstOrdrehistorik.Visible = false;
                 return;
             }
 
@@ -126,11 +131,49 @@ namespace SynsPunktApS_Final.UI
             _valgtKundeID = Convert.ToInt32(dele[0].Trim());
 
             txtStatus.Text = "Valgt kundeID: " + _valgtKundeID;
+            OpdaterOrdreHistorik(-_valgtKundeID);
         }
 
         private void btnTilbage_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void OpdaterOrdreHistorik(int kundeID)
+        {
+            lstOrdrehistorik.Items.Clear();
+            lstOrdrehistorik.Visible = true;
+
+            List<Ordre> kundeOrdrer = _ordreBLL.HentOrdrerForKunde(kundeID);
+            if (kundeOrdrer.Count == 0)
+            {
+                lstOrdrehistorik.Items.Add("Ingen tidligere ordrer for valgte kunde.");
+                return;
+            }
+            foreach (Ordre ordre in kundeOrdrer)
+            {
+                string linje = "Ordre #" + ordre.OrdreID
+                    + " | Dato: " + ordre.OrdreDato.ToShortDateString()
+                    + " | Samlet Pris: " + ordre.SamletPris.ToString("0.00") + " kr.";
+
+                lstOrdrehistorik.Items.Add(linje);
+            }
+        }
+        private void RydAlleFelter()
+        {
+            txtSoeg.Clear();
+            lstKunder.Items.Clear();
+            _valgtKundeID = 0;
+
+            lstOrdrehistorik.Items.Clear();
+            lstOrdrehistorik.Visible = false;
+
+            txtStatus.Text = "Alle felter er ryddet.";
+        }
+
+        private void btnRydKunder_Click(object sender, EventArgs e)
+        {
+            RydAlleFelter();
         }
     }
 }

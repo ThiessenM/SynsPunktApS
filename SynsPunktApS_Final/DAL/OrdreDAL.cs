@@ -86,5 +86,35 @@ namespace SynsPunktApS_Final.DAL
             }
             return ordrer;
         }
+        public List<Ordre> HentAlleOrdrerForKunde(int kundeID)
+        {
+            List<Ordre> ordrer = new List<Ordre>();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                string sql = "SELECT OrdreID, KundeID, OrdreDato, SamletPris, Forventetlevering FROM Ordre WHERE KundeID = @KundeID;";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@KundeID", kundeID);
+
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        Ordre o = new Ordre();
+                        o.OrdreID = Convert.ToInt32(reader["OrdreID"]);
+                        o.KundeID = Convert.ToInt32(reader["KundeID"]);
+                        o.OrdreDato = Convert.ToDateTime(reader["OrdreDato"]);
+                        o.SamletPris = Convert.ToDecimal(reader["SamletPris"]);
+                        o.Forventetlevering = Convert.ToDateTime(reader["Forventetlevering"]);
+
+                        ordrer.Add(o);
+                    }
+                }
+
+            }
+            return ordrer;
+        }
     }
 }
