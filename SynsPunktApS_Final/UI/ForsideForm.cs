@@ -4,6 +4,8 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Diagnostics;
+using System.IO;
 using System.Windows.Forms;
 using SynsPunktApS_Final.UI;
 
@@ -48,6 +50,29 @@ namespace SynsPunktApS_Final.UI
         private void btnAfslut_Click(object sender, EventArgs e) //Muliggør at vi kan lukke ned for applikationen herfra
         {
             Application.Exit();
+        }
+
+        private void lnkManual_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            string pdfStri = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Brugermanual.pdf");
+
+            if (!File.Exists(pdfStri))
+            {
+                MessageBox.Show(
+                    "Kunne ikke finde hjælpefilen (Brugermanual.pdf).",
+                    "Hjælp mangler",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                    );
+                return;
+            }
+
+            ProcessStartInfo psi = new ProcessStartInfo
+            {
+                FileName = pdfStri,
+                UseShellExecute = true
+            };
+            Process.Start(psi);
         }
     }
 }

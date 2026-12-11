@@ -34,6 +34,7 @@
             btnSalgsoversigt = new Button();
             btnVarelager = new Button();
             btnAfslut = new Button();
+            lnkManual = new LinkLabel();
             SuspendLayout();
             // 
             // lblOverskrift
@@ -111,12 +112,26 @@
             btnAfslut.UseVisualStyleBackColor = false;
             btnAfslut.Click += btnAfslut_Click;
             // 
+            // lnkManual
+            // 
+            lnkManual.AutoSize = true;
+            lnkManual.Font = new Font("Arial Narrow", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lnkManual.LinkColor = Color.White;
+            lnkManual.Location = new Point(12, 9);
+            lnkManual.Name = "lnkManual";
+            lnkManual.Size = new Size(102, 22);
+            lnkManual.TabIndex = 6;
+            lnkManual.TabStop = true;
+            lnkManual.Text = "Brugermanual";
+            lnkManual.LinkClicked += lnkManual_LinkClicked;
+            // 
             // ForsideForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkCyan;
             ClientSize = new Size(1099, 563);
+            Controls.Add(lnkManual);
             Controls.Add(btnAfslut);
             Controls.Add(btnVarelager);
             Controls.Add(btnSalgsoversigt);
@@ -137,5 +152,6 @@
         private Button btnSalgsoversigt;
         private Button btnVarelager;
         private Button btnAfslut;
+        private LinkLabel lnkManual;
     }
 }
